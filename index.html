@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💫 AI Companions Hub</title>
+  <style>
+    /* ===== PAGE SCROLL FIX ===== */
+html, body {
+  height: 100%;
+  overflow-y: auto;       /* enable full vertical scroll */
+  scroll-behavior: smooth;
+}
+
+/* Allow the chat app to grow dynamically */
+.chat-app {
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make chat box expand naturally with messages */
+.chat-box {
+  flex: 1;
+  overflow-y: visible;    /* let it grow instead of scroll internally */
+  padding: 20px;
+}
+
+/* Ensure intro image + chat + input together scroll if needed */
+.input-area {
+  position: sticky;
+  bottom: 0;
+  z-index: 50;
+}
+
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="home">
+    <h1 class="title">💫 Choose Your AI Companion</h1>
+    <div id="companions" class="companion-grid"></div>
+  </div>
+
+  <script type="module">
+    import { characters } from "./characters.js";
+
+    const grid = document.getElementById("companions");
+
+    characters.forEach(c => {
+      const card = document.createElement("div");
+      card.classList.add("companion-card");
+
+      card.innerHTML = `
+        <div class="cover-image" style="background-image: url('${c.introImage}')"></div>
+        <div class="info-section">
+          <img class="avatar" src="${c.avatar}" alt="${c.name}">
+          <div class="text-info">
+            <h2>${c.name}</h2>
+            <p class="role">${c.role}</p>
+            <small>${c.tagline}</small>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        localStorage.setItem("activeCharacter", JSON.stringify(c));
+        window.location.href = "chat.html";
+      });
+
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
